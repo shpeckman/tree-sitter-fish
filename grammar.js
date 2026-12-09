@@ -69,7 +69,7 @@ module.exports = grammar({
     ],
     word: ($) => $.word,
     rules: {
-        program: $ => repeat(seq(optional($._statement), $._terminator)),
+        program: $ => seq(repeat(seq(optional($._statement), $._terminator)), optional($._statement)),
         conditional_execution: $ => choice(prec.right(-1, seq(choice('and', 'or'), $._statement)), prec.right(-1, seq($._statement, choice('||', '&&'), $._statement))),
         pipe: $ => prec.left(seq($._statement, choice('&|', '2>|', '|'), $._statement)),
         redirect_statement: $ => seq($._statement, choice($.file_redirect, $.stream_redirect)),
